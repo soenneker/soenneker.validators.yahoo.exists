@@ -42,7 +42,8 @@ public sealed class YahooExistsValidator : Validator.Validator, IYahooExistsVali
             _interval = TimeSpan.FromMilliseconds(intervalMs.Value);
         else
         {
-            Logger.LogDebug("{key} config was not set, defaulting to 4000ms rate limiting interval", key);
+            if (Logger.IsEnabled(LogLevel.Debug))
+                Logger.LogDebug("{key} config was not set, defaulting to 4000ms rate limiting interval", key);
             _interval = TimeSpan.FromMilliseconds(4000);
         }
     }
