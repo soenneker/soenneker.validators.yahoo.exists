@@ -23,7 +23,6 @@ public class YahooExistsValidatorTests : HostedUnitTest
 
     [Skip("Manual")]
     // [LocalOnly]
-    [Test]
     public async ValueTask Exists_should_be_true()
     {
         bool? result = await _validator.EmailExists("logan@yahoo.com");
