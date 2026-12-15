@@ -129,7 +129,7 @@ public sealed class YahooExistsValidator : Validator.Validator, IYahooExistsVali
             }
         };
 
-        YahooEmailExistsResponse? emailExistsResponse = await client.SendToType<YahooEmailExistsResponse>(postRequest, Logger, cancellationToken).NoSync();
+        YahooEmailExistsResponse? emailExistsResponse = await client.SendToType(YahooJsonContext.Default.YahooEmailExistsResponse, postRequest, Logger, cancellationToken).NoSync();
 
         if (emailExistsResponse?.Errors?.Exists(item => item.Name == "userId" && (item.Error == "IDENTIFIER_NOT_AVAILABLE" || item.Error == "IDENTIFIER_EXISTS")) == true)
         {
