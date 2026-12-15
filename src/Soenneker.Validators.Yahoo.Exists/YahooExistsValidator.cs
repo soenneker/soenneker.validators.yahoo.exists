@@ -48,12 +48,16 @@ public sealed class YahooExistsValidator : Validator.Validator, IYahooExistsVali
         }
     }
 
+    [System.Diagnostics.CodeAnalysis.RequiresDynamicCode("The HTTP client serializes or deserializes JSON using runtime type metadata.")]
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The HTTP client serializes or deserializes JSON using runtime type metadata.")]
     public async ValueTask<bool?> EmailExists(string email, CancellationToken cancellationToken = default)
     {
         RateLimitingExecutor rateLimiter = await _rateLimitingFactory.Get(nameof(YahooExistsValidator), _interval, cancellationToken).NoSync();
         return await rateLimiter.Execute(ct => EmailExistsWithoutLimit(email, ct), cancellationToken).NoSync();
     }
 
+    [System.Diagnostics.CodeAnalysis.RequiresDynamicCode("The HTTP client serializes or deserializes JSON using runtime type metadata.")]
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The HTTP client serializes or deserializes JSON using runtime type metadata.")]
     public async ValueTask<bool?> EmailExistsWithoutLimit(string email, CancellationToken cancellationToken = default)
     {
         Logger.LogDebug("Checking Yahoo identifier availability using the signup response heuristic");
@@ -104,6 +108,8 @@ public sealed class YahooExistsValidator : Validator.Validator, IYahooExistsVali
         return (cookieString, sessionIndexMatch.Groups["sessionIndex"].Value);
     }
 
+    [System.Diagnostics.CodeAnalysis.RequiresDynamicCode("The HTTP client serializes or deserializes JSON using runtime type metadata.")]
+    [System.Diagnostics.CodeAnalysis.RequiresUnreferencedCode("The HTTP client serializes or deserializes JSON using runtime type metadata.")]
     private async ValueTask<bool?> CheckEmailExists(HttpClient client, string email, string cookieString, string sessionIndex, CancellationToken cancellationToken)
     {
         int atIndex = email.IndexOf('@');
